@@ -3,9 +3,8 @@
 (function () {
   'use strict';
   var cv = document.getElementById('cv'), view = document.getElementById('view');
-  var playback = document.getElementById('playback');
   var fallback = document.getElementById('wireframe-fallback');
-  if (!cv || !view || !playback || !fallback || !cv.getContext) return;
+  if (!cv || !view || !fallback || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   if (!ctx) return;
   var nameEl = document.getElementById('scene-name'), subEl = document.getElementById('scene-sub'), dotsEl = document.getElementById('scene-dots');
@@ -336,8 +335,9 @@
     ctx.globalAlpha = 1;
   }
 
-  /* ---------- timeline: the subject follows the clock ---------- */
-  var autoPlay = false, cur = -1, prev = -1, switchedAt = 0, holdUntil = 0, dots = [];
+  /* ---------- scene timeline ---------- */
+  var motion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = -1, prev = -1, switchedAt = 0, nextScene = 0, dots = [];
   function label(i) {
     var s = scene(i, 0);
     nameEl.textContent = s.name; subEl.textContent = s.sub;
@@ -346,28 +346,38 @@
   function switchTo(i, now) { if (i === cur) return; prev = cur; cur = i; switchedAt = now; label(i); }
   builders.forEach(function (b, i) {
     var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show ' + scene(i, 0).name.toLowerCase());
-    d.addEventListener('click', function (e) { e.stopPropagation(); holdUntil = Date.now() + DUR; switchTo(i, performance.now()); frame(performance.now()); });
+    d.addEventListener('click', function () {
+      var now = performance.now();
+      nextScene = now + DUR;
+      switchTo(i, now);
+      prev = -1;
+      frame(now, false);
+    });
     d.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     dotsEl.appendChild(d); dots.push(d);
   });
 
-  function frame(now) {
+  function frame(now, animated) {
     if (!W) return;
-    var col = { ink: tok('--fg'), pen: tok('--accent'), faint: tok('--faint') }, t = now / 1000;
-    if (autoPlay && Date.now() > holdUntil) {
+    var col = { ink: tok('--diagram') || tok('--fg'), pen: tok('--accent'), faint: tok('--faint') };
+    var t = motion && motion.matches ? 0 : now / 1000;
+    if (animated && now >= nextScene) {
       switchTo((cur + 1) % builders.length, now);
-      holdUntil = Date.now() + DUR;
+      nextScene = now + DUR;
     }
     ctx.clearRect(0, 0, W, H);
-    var p = !autoPlay ? 1 : Math.min(1, (now - switchedAt) / FADE);
+    var p = animated ? Math.min(1, (now - switchedAt) / FADE) : 1;
     if (prev >= 0 && p < 1) { var o = scene(prev, t); drawScene(o, 1 - p, col, Math.min(W, H) / (2.3 * o.ext)); }
     var s = scene(cur, t); drawScene(s, prev >= 0 ? p : 1, col, Math.min(W, H) / (2.3 * s.ext));
   }
 
-  switchTo(builders.length - 1, performance.now());
+  var start = performance.now();
+  switchTo(builders.length - 1, start);
+  nextScene = start + DUR;
   addEventListener('resize', size);
   var colorScheme = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)');
-  function repaint() { frame(performance.now()); }
+  function repaint() { frame(performance.now(), false); }
+  document.addEventListener('site-theme-change', repaint);
   if (colorScheme && colorScheme.addEventListener) colorScheme.addEventListener('change', repaint);
   else if (colorScheme && colorScheme.addListener) colorScheme.addListener(repaint);
 
@@ -393,20 +403,25 @@
   cv.hidden = false;
   fallback.hidden = true;
   document.getElementById('scene-controls').hidden = false;
-  var animationFrame = 0;
+  var animationFrame = 0, previousTime;
   function spin(now) {
-    if (!drag) { yaw += 0.003; frame(now); }
+    if (!drag) {
+      yaw += previousTime === undefined ? 0 : Math.min(now - previousTime, 34) * 0.00018;
+      frame(now, true);
+    }
+    previousTime = now;
     animationFrame = requestAnimationFrame(spin);
   }
-  playback.addEventListener('click', function () {
-    autoPlay = !autoPlay;
-    playback.textContent = autoPlay ? 'Pause rotation' : 'Play rotation';
-    if (autoPlay) {
-      holdUntil = Date.now() + DUR;
+  function updateMotion() {
+    cancelAnimationFrame(animationFrame);
+    previousTime = undefined;
+    if (motion && motion.matches) repaint();
+    else {
+      nextScene = performance.now() + DUR;
       animationFrame = requestAnimationFrame(spin);
-    } else {
-      cancelAnimationFrame(animationFrame);
-      frame(performance.now());
     }
-  });
+  }
+  if (motion && motion.addEventListener) motion.addEventListener('change', updateMotion);
+  else if (motion && motion.addListener) motion.addListener(updateMotion);
+  updateMotion();
 })();

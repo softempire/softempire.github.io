@@ -6,6 +6,19 @@
   var reset = document.getElementById('clear');
   var empty = document.getElementById('empty');
   var articles = document.querySelectorAll('.writing li');
+  var theme = document.getElementById('theme');
+
+  if (theme) {
+    var root = document.documentElement;
+    theme.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      theme.setAttribute('aria-pressed', String(dark));
+      document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+      document.dispatchEvent(new Event('site-theme-change'));
+    });
+    theme.hidden = false;
+  }
 
   function filterArticles() {
     var term = query.value.trim().toLowerCase();
