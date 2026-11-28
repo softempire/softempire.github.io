@@ -280,6 +280,8 @@ figcaption b { color: var(--accent); }
 
 @media (max-width: 800px) {
   .home-hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0; }
+  .home-hero .lead { margin-bottom: 0; }
+  .home-hero .actions { display: none; }
   .home .view { height: clamp(175px, 52vw, 335px); }
 }
 @media (max-width: 520px) {
