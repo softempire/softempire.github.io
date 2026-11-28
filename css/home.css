@@ -5,9 +5,7 @@
 }
 
 .home [hidden] { display: none !important; }
-.home-hero .actions a:hover,
-.home .section-link:hover,
-.home .writing a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-hero .actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home .view img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .home .view:not(.interactive) { cursor: default; }
 .home .view canvas:not([hidden]) { display: block; }
@@ -19,7 +17,7 @@
   padding: 48px 0;
 }
 
-.eyebrow, .meta { font: 13px/1.4 var(--mono); color: var(--accent); letter-spacing: .06em; }
+.home .eyebrow { font: 13px/1.4 var(--mono); color: var(--accent); letter-spacing: .06em; }
 
 .home .eyebrow { margin: 0 0 16px; text-transform: uppercase; }
 
@@ -43,7 +41,7 @@
 
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.cta, .filter button {
+.cta {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -59,7 +57,7 @@
   border-color: var(--accent);
   font-weight: 700;
 }
-.cta:hover, .filter button:hover { border-color: var(--accent); }
+.cta:hover { border-color: var(--accent); }
 
 .figure {
   margin: 0;
@@ -151,131 +149,11 @@ figcaption b { color: var(--accent); }
 .dots button[aria-current]::before { background: var(--accent); border-color: var(--accent); }
 
 
-.home-section { border-top: 1px solid var(--line); padding: 25px 0 30px; }
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-
-.home h2, .home h3, .home p { margin-top: 0; }
-.home h2 {
-  margin-bottom: 0;
-  font-size: clamp(1.5rem,3vw,2.15rem);
-  letter-spacing: -.04em;
-  line-height: 1.15;
-}
-
-.home h3 { margin-bottom: 5px; font-size: 1.15rem; }
-.section-link { color: var(--accent); font: 14px var(--mono); }
-
-.project {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 0;
-  border: 1px solid var(--line);
-  background: var(--home-panel);
-}
-
-.project > div { padding: clamp(14px,3vw,24px); }
-.project p { color: var(--muted); margin: 0 0 12px; }
-.project .meta { display: block; margin-bottom: 8px; }
-.project .cta { width: max-content; max-width: 100%; }
-
-.specs {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  border-left: 1px solid var(--line);
-}
-
-.specs div { padding: 13px 14px; border-bottom: 1px solid var(--line); }
-.specs div:nth-child(odd) { border-right: 1px solid var(--line); }
-.specs div:nth-last-child(-n + 2) { border-bottom: 0; }
-
-.specs dt { color: var(--muted); font: 12px var(--mono); margin-bottom: 5px; }
-.specs dd { margin: 0; font-weight: 600; font-size: .95rem; }
-
-.filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.filter input, .filter select {
-  font: inherit;
-  color: inherit;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  background: var(--home-panel);
-}
-
-.filter input { flex: 1 1 220px; }
-.filter select { flex: 0 1 136px; }
-.filter button { color: var(--accent); cursor: pointer; }
-
-.writing {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.writing li {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  gap: 6px 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.writing a { display: block; font-weight: 650; }
-.writing p {
-  color: var(--muted);
-  font-size: .94rem;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.writing .meta { align-self: center; }
-
-#empty { margin: 14px 0 0; color: var(--muted); }
-
 .home-page .site-footer { border-top: 1px solid var(--line); }
-
-.home .writing .meta { white-space: nowrap; }
-
-/* Match the focus treatment to the hover treatment so keyboard users see it too. */
-.home .project:focus-within { border-color: var(--accent); }
-.home .writing li:focus-within { background: var(--accent-soft); }
-.home .writing li:focus-within a { color: var(--accent); }
-.home .filter input:focus, .home .filter select:focus { border-color: var(--accent); }
 .home .cta:active { opacity: .86; }
-.home-section { scroll-margin-top: 16px; }
-.home-section:target > .section-head h2 { color: var(--accent); }
-
-@media (hover: hover) and (pointer: fine) {
-  .home .project:hover { border-color: var(--accent); }
-  .home .writing li:hover { background: var(--accent-soft); }
-  .home .writing li:hover a { color: var(--accent); }
-}
 
 @media (prefers-reduced-motion: no-preference) {
-  .home .project { transition: border-color .22s ease; }
-  .home .writing li { transition: background-color .18s ease; }
   .home .cta { transition: border-color .18s ease, opacity .18s ease; }
-  .home-section:target > .section-head h2 { animation: section-emphasis .65s ease-out; }
-  @keyframes section-emphasis {
-    from { box-shadow: inset 0 -1.15em var(--accent-soft); }
-    to { box-shadow: inset 0 0 transparent; }
-  }
 }
 
 @media (max-width: 800px) {
@@ -285,10 +163,5 @@ figcaption b { color: var(--accent); }
   .home .view { height: clamp(175px, 52vw, 335px); }
 }
 @media (max-width: 520px) {
-  .home .project { grid-template-columns: minmax(0, 1fr); }
-  .home .specs { border-top: 1px solid var(--line); border-left: 0; }
-  .home .writing li { grid-template-columns: minmax(0, 1fr); }
-  .home .writing .meta { grid-row: 1; }
-  .home .filter input { flex-basis: 100%; }
   .home .scene-controls { gap: 0 4px; }
 }

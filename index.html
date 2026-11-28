@@ -14,12 +14,11 @@
   <link rel="canonical" href="https://www.dingzhiqiang.com/" />
   <link rel="stylesheet" href="/css/flexboxgrid-6.3.1.min.css" />
   <link rel="stylesheet" href="/css/index.css?v=20261128">
-  <link rel="stylesheet" href="/css/home.css?v=20261128-mobile">
+  <link rel="stylesheet" href="/css/home.css?v=20261128-compact">
   <link href="/index.xml" rel="alternate" type="application/rss+xml" title="Zhiqiang&#39;s Blog">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
   <script src="/js/fx.js?v=20261030" defer></script>
   <script src="/js/hero.js?v=20261128-effects" defer></script>
-  <script src="/js/home.js?v=20261128-shared" defer></script>
 </head>
 <body>
   <div class="page home-page">
@@ -36,7 +35,7 @@
           <p class="eyebrow">C++ · CAD · Engineering software</p>
           <h1 id="hero-title"><span>Software for</span><span>things that</span><span>get built.</span></h1>
           <p class="lead">I build desktop tools for CAD, BIM and CAE, and write about geometry, C++ tooling and AI-assisted development.</p>
-          <div class="actions"><a class="cta primary" href="#software">View software</a><a class="cta" href="#writing">Read technical notes</a></div>
+          <div class="actions"><a class="cta primary" href="/software/">View software</a><a class="cta" href="/blog/">Read technical notes</a></div>
         </div>
         <figure class="figure">
           <div class="view" id="view"><img id="wireframe-fallback" src="/images/pcb-wireframe.svg?v=20261128-shared" alt="Line drawing of a multilayer printed circuit board" width="420" height="270">
@@ -46,38 +45,6 @@
             <div class="dots" id="scene-dots" role="group" aria-label="Engineering scenes"></div>
           </div>
         </figure>
-      </section>
-      <section class="home-section" id="software" aria-labelledby="software-title">
-        <div class="section-head"><h2 id="software-title">Featured software</h2></div>
-        <article class="project">
-          <div>
-            <span class="meta">WINDOWS SCREEN RECORDER</span>
-            <h3>MCapture</h3>
-            <p>Record a window, a region or the full screen with system audio and microphone input.</p>
-            <a class="cta" href="/software/">View MCapture</a>
-          </div>
-          <dl class="specs">
-            <div><dt>Platform</dt><dd>Windows 10 / 11</dd></div>
-            <div><dt>Release</dt><dd>1.0.43</dd></div>
-            <div><dt>Output</dt><dd>MP4, MKV, GIF</dd></div>
-            <div><dt>Record hotkey</dt><dd>F12</dd></div>
-          </dl>
-        </article>
-      </section>
-      <section class="home-section" id="writing" aria-labelledby="writing-title">
-        <div class="section-head"><h2 id="writing-title">Selected writing</h2><a class="section-link" href="/blog/">Full archive</a></div>
-        <div class="filter" hidden role="search" aria-label="Filter selected articles">
-          <input id="query" type="search" placeholder="Search titles…" aria-label="Search article titles">
-          <select id="topic" aria-label="Article topic"><option value="">All topics</option><option value="cad">CAD / C++</option><option value="ai">AI tools</option><option value="life">Life</option></select>
-          <button type="button" id="clear">Reset</button>
-        </div>
-        <ul class="writing">
-          <li data-topic="cad"><div><a href="/blog/smlib/">SMLib</a><p lang="zh-CN">从 B-rep 几何内核到 OpenUSD。</p></div><span class="meta">CAD / C++</span></li>
-          <li data-topic="cad"><div><a href="/blog/opencadstudio/">OpenCADStudio</a><p lang="zh-CN">开源 CAD 项目笔记。</p></div><span class="meta">CAD / C++</span></li>
-          <li data-topic="ai"><div><a href="/blog/opencode/">OpenCode</a><p lang="zh-CN">AI 编程代理工具笔记。</p></div><span class="meta">AI tools</span></li>
-          <li data-topic="life"><div><a lang="zh-CN" href="/blog/%E9%A6%96%E5%B0%94%E8%A1%8C1027/">首尔行1027</a><p lang="zh-CN">首尔旅行记录。</p></div><span class="meta">Life</span></li>
-        </ul>
-        <p id="empty" role="status" hidden>No matching articles.</p>
       </section>
     </main>
 
