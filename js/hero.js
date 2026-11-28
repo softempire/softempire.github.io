@@ -3,10 +3,12 @@
 (function () {
   'use strict';
   var cv = document.getElementById('cv'), view = document.getElementById('view');
-  if (!cv || !view) return;
+  var playback = document.getElementById('playback');
+  var fallback = document.getElementById('wireframe-fallback');
+  if (!cv || !view || !playback || !fallback || !cv.getContext) return;
   var ctx = cv.getContext('2d');
+  if (!ctx) return;
   var nameEl = document.getElementById('scene-name'), subEl = document.getElementById('scene-sub'), dotsEl = document.getElementById('scene-dots');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TAU = Math.PI * 2, DUR = 8000, FADE = 900;
   var yaw = 0.7, pitch = 0.42, drag = null, W, H, dpr;
 
@@ -335,7 +337,7 @@
   }
 
   /* ---------- timeline: the subject follows the clock ---------- */
-  var cur = -1, prev = -1, switchedAt = 0, holdUntil = 0, dots = [];
+  var autoPlay = false, cur = -1, prev = -1, switchedAt = 0, holdUntil = 0, dots = [];
   function label(i) {
     var s = scene(i, 0);
     nameEl.textContent = s.name; subEl.textContent = s.sub;
@@ -344,7 +346,7 @@
   function switchTo(i, now) { if (i === cur) return; prev = cur; cur = i; switchedAt = now; label(i); }
   builders.forEach(function (b, i) {
     var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show ' + scene(i, 0).name.toLowerCase());
-    d.addEventListener('click', function (e) { e.stopPropagation(); holdUntil = Date.now() + DUR * 2; switchTo(i, performance.now()); frame(performance.now()); });
+    d.addEventListener('click', function (e) { e.stopPropagation(); holdUntil = Date.now() + DUR; switchTo(i, performance.now()); frame(performance.now()); });
     d.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     dotsEl.appendChild(d); dots.push(d);
   });
@@ -352,24 +354,59 @@
   function frame(now) {
     if (!W) return;
     var col = { ink: tok('--fg'), pen: tok('--accent'), faint: tok('--faint') }, t = now / 1000;
-    if (!reduce && Date.now() > holdUntil) switchTo(Math.floor(Date.now() / DUR) % builders.length, now);
+    if (autoPlay && Date.now() > holdUntil) {
+      switchTo((cur + 1) % builders.length, now);
+      holdUntil = Date.now() + DUR;
+    }
     ctx.clearRect(0, 0, W, H);
-    var p = Math.min(1, (now - switchedAt) / FADE);
+    var p = !autoPlay ? 1 : Math.min(1, (now - switchedAt) / FADE);
     if (prev >= 0 && p < 1) { var o = scene(prev, t); drawScene(o, 1 - p, col, Math.min(W, H) / (2.3 * o.ext)); }
     var s = scene(cur, t); drawScene(s, prev >= 0 ? p : 1, col, Math.min(W, H) / (2.3 * s.ext));
   }
 
-  switchTo(reduce ? 0 : Math.floor(Date.now() / DUR) % builders.length, performance.now());
-  addEventListener('resize', size); size();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { frame(performance.now()); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(function () { frame(performance.now()); }, 0); });
-  new MutationObserver(function () { frame(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  switchTo(builders.length - 1, performance.now());
+  addEventListener('resize', size);
+  var colorScheme = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)');
+  function repaint() { frame(performance.now()); }
+  if (colorScheme && colorScheme.addEventListener) colorScheme.addEventListener('change', repaint);
+  else if (colorScheme && colorScheme.addListener) colorScheme.addListener(repaint);
 
-  view.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch }; view.setPointerCapture(e.pointerId); });
-  view.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    yaw = drag.yaw + (e.clientX - drag.x) * 0.01; pitch = Math.max(0.05, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.006)); frame(performance.now());
+  if ('PointerEvent' in window && view.setPointerCapture) {
+    view.classList.add('interactive');
+    view.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch };
+      view.setPointerCapture(e.pointerId);
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
+      pitch = Math.max(0.05, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.006));
+      repaint();
+    });
+    view.addEventListener('lostpointercapture', function (e) {
+      if (drag && drag.id === e.pointerId) drag = null;
+    });
+  }
+
+  size();
+  cv.hidden = false;
+  fallback.hidden = true;
+  document.getElementById('scene-controls').hidden = false;
+  var animationFrame = 0;
+  function spin(now) {
+    if (!drag) { yaw += 0.003; frame(now); }
+    animationFrame = requestAnimationFrame(spin);
+  }
+  playback.addEventListener('click', function () {
+    autoPlay = !autoPlay;
+    playback.textContent = autoPlay ? 'Pause rotation' : 'Play rotation';
+    if (autoPlay) {
+      holdUntil = Date.now() + DUR;
+      animationFrame = requestAnimationFrame(spin);
+    } else {
+      cancelAnimationFrame(animationFrame);
+      frame(performance.now());
+    }
   });
-  ['pointerup', 'pointercancel'].forEach(function (t) { view.addEventListener(t, function () { drag = null; }); });
-  if (!reduce) (function spin(now) { if (!drag) { yaw += 0.003; frame(now); } requestAnimationFrame(spin); })(performance.now());
 })();

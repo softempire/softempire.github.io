@@ -1,0 +1,258 @@
+/* Homepage layout and interactions. */
+.home-page {
+  --home-panel: var(--code-bg);
+  --home-grid: var(--accent-soft);
+}
+
+.home [hidden] { display: none !important; }
+.home-hero .actions a:hover,
+.home .section-link:hover,
+.home .writing a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home .view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home .view:not(.interactive) { cursor: default; }
+.home .view canvas:not([hidden]) { display: block; }
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(24px,4vw,54px);
+  align-items: center;
+  padding: 48px 0;
+}
+
+.eyebrow, .meta { font: 13px/1.4 var(--mono); color: var(--accent); letter-spacing: .06em; }
+
+.home .eyebrow { margin: 0 0 16px; text-transform: uppercase; }
+
+.home h1 {
+  font-family: var(--display);
+  font-size: clamp(2.35rem,.85rem + 5.25vw,5.45rem);
+  line-height: .93;
+  letter-spacing: -.045em;
+  margin: 0 0 21px;
+  font-weight: 800;
+}
+
+.home h1 span { display: block; }
+
+.home .lead {
+  font-size: clamp(1rem,1.5vw,1.18rem);
+  color: var(--muted);
+  max-width: 41ch;
+  margin: 0 0 22px;
+}
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.cta, .filter button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  font: 14px/1.2 var(--mono);
+  background: transparent;
+}
+
+.cta.primary {
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.cta:hover, .filter button:hover { border-color: var(--accent); }
+
+.figure {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--home-panel);
+}
+
+.home .view {
+  position: relative;
+  height: clamp(200px,31vw,350px);
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  cursor: grab;
+  background: linear-gradient(var(--home-grid) 1px,transparent 1px),linear-gradient(90deg,var(--home-grid) 1px,transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+.view:active { cursor: grabbing; }
+.view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+.view::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+figcaption {
+  border-top: 1px solid var(--line);
+  padding: 10px 12px 6px;
+  color: var(--muted);
+  font: 13px/1.5 var(--mono);
+}
+
+figcaption b { color: var(--accent); }
+
+.scene-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  padding: 0 8px 7px;
+}
+
+.dots { display: flex; flex-wrap: wrap; }
+.dots button {
+  width: 24px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--faint);
+}
+
+.dots button[aria-current]::before { background: var(--accent); border-color: var(--accent); }
+
+#playback {
+  font: 13px/1.3 var(--mono);
+  min-height: 44px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+
+.home-section { border-top: 1px solid var(--line); padding: 25px 0 30px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.home h2, .home h3, .home p { margin-top: 0; }
+.home h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.5rem,3vw,2.15rem);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.home h3 { margin-bottom: 5px; font-size: 1.15rem; }
+.section-link { color: var(--accent); font: 14px var(--mono); }
+
+.project {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--home-panel);
+}
+
+.project > div { padding: clamp(14px,3vw,24px); }
+.project p { color: var(--muted); margin: 0 0 12px; }
+.project .meta { display: block; margin-bottom: 8px; }
+.project .cta { width: max-content; max-width: 100%; }
+
+.specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-left: 1px solid var(--line);
+}
+
+.specs div { padding: 13px 14px; border-bottom: 1px solid var(--line); }
+.specs div:nth-child(odd) { border-right: 1px solid var(--line); }
+.specs div:nth-last-child(-n + 2) { border-bottom: 0; }
+
+.specs dt { color: var(--muted); font: 12px var(--mono); margin-bottom: 5px; }
+.specs dd { margin: 0; font-weight: 600; font-size: .95rem; }
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter input, .filter select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--home-panel);
+}
+
+.filter input { flex: 1 1 220px; }
+.filter select { flex: 0 1 136px; }
+.filter button { color: var(--accent); cursor: pointer; }
+
+.writing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.writing li {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.writing a { display: block; font-weight: 650; }
+.writing p {
+  color: var(--muted);
+  font-size: .94rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.writing .meta { align-self: center; }
+
+#empty { margin: 14px 0 0; color: var(--muted); }
+
+.home-page .site-footer { border-top: 1px solid var(--line); }
+
+.home .writing .meta { white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); padding: 30px 0; }
+  .home .view { height: clamp(175px, 52vw, 335px); }
+}
+@media (max-width: 520px) {
+  .home .project { grid-template-columns: minmax(0, 1fr); }
+  .home .specs { border-top: 1px solid var(--line); border-left: 0; }
+  .home .writing li { grid-template-columns: minmax(0, 1fr); }
+  .home .writing .meta { grid-row: 1; }
+  .home .filter input { flex-basis: 100%; }
+  .home .scene-controls { gap: 0 4px; }
+}
