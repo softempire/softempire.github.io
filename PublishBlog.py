@@ -77,11 +77,11 @@ BLOG_PAGE_TEMPLATE = r'''<!DOCTYPE html>
   <link rel="stylesheet"
     href="/css/github-markdown.min.css" />
   <link rel="stylesheet" href="/css/highlight/tomorrow.min.css" />
-  <link rel="stylesheet" href="/css/index.css?v=20261030">
+  <link rel="stylesheet" href="/css/index.css?v=20261128-blog">
   <link href="/index.xml" rel="alternate" type="application/rss+xml" title="Zhiqiang&#39;s Blog">
   
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
-  <script src="/js/fx.js?v=20261030" defer></script>
+  <script src="/js/fx.js?v=20261128-blog" defer></script>
   
 
   
@@ -108,6 +108,7 @@ BLOG_PAGE_TEMPLATE = r'''<!DOCTYPE html>
 
         </div>
         <header class="post-header">
+          <a class="post-back" href="/blog/">All articles</a>
           <h1 class="post-title">{title}</h1>
           
           <div class="row post-desc">
@@ -138,7 +139,6 @@ BLOG_PAGE_TEMPLATE = r'''<!DOCTYPE html>
 
         
         
-        <div style="height: 50px;"></div>
         
         
 
