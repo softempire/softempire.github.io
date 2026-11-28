@@ -359,7 +359,7 @@
 
   function frame(now, animated) {
     if (!W) return;
-    var col = { ink: tok('--diagram') || tok('--fg'), pen: tok('--accent'), faint: tok('--faint') };
+    var col = { ink: tok('--fg'), pen: tok('--accent'), faint: tok('--faint') };
     var t = motion && motion.matches ? 0 : now / 1000;
     if (animated && now >= nextScene) {
       switchTo((cur + 1) % builders.length, now);
@@ -377,7 +377,6 @@
   addEventListener('resize', size);
   var colorScheme = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)');
   function repaint() { frame(performance.now(), false); }
-  document.addEventListener('site-theme-change', repaint);
   if (colorScheme && colorScheme.addEventListener) colorScheme.addEventListener('change', repaint);
   else if (colorScheme && colorScheme.addListener) colorScheme.addListener(repaint);
 

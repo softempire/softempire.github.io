@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270">
-  <g fill="none" stroke="#647d72" stroke-width="2" stroke-linejoin="round">
+  <g fill="none" stroke="#5483d8" stroke-width="2" stroke-linejoin="round">
     <path d="m65 166 182-68 113 58-182 69z" opacity=".45"/>
     <path d="m65 146 182-68 113 58-182 69z" opacity=".65"/>
     <path d="m65 126 182-68 113 58-182 69z"/>
     <path d="M65 126v40m113 19v40m69-167v40m113 18v40" stroke-dasharray="4 4" opacity=".65"/>
     <path d="m114 133 53-20 31 15 52-19 46 23m-163 14 35-13 28 14 37-14m-15-47 25-10 59 30m-94 49 54-20 18 9"/>
-    <path d="m183 108 29-11 31 15-29 11z" fill="#647d72" fill-opacity=".2"/>
+    <path d="m183 108 29-11 31 15-29 11z" fill="#5483d8" fill-opacity=".2"/>
     <path d="m183 108 0-13 29-11 31 15v13m-60-17 31 15 29-11m-29 11v13"/>
     <ellipse cx="90" cy="128" rx="5" ry="3"/>
     <ellipse cx="181" cy="171" rx="5" ry="3"/>

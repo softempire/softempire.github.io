@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -12,10 +12,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.dingzhiqiang.com/" />
   <link rel="canonical" href="https://www.dingzhiqiang.com/" />
-  <link rel="stylesheet" href="/css/home.css?v=20261128-colors">
+  <link rel="stylesheet" href="/css/flexboxgrid-6.3.1.min.css" />
+  <link rel="stylesheet" href="/css/index.css?v=20261128">
+  <link rel="stylesheet" href="/css/home.css?v=20261128-shared">
   <link href="/index.xml" rel="alternate" type="application/rss+xml" title="Zhiqiang&#39;s Blog">
-  <script src="/js/hero.js?v=20261128-colors" defer></script>
-  <script src="/js/home.js?v=20261128-colors" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="/js/fx.js?v=20261030" defer></script>
+  <script src="/js/hero.js?v=20261128-auto" defer></script>
+  <script src="/js/home.js?v=20261128-shared" defer></script>
 </head>
 <body>
   <div class="page home-page">
@@ -23,7 +27,6 @@
       <div class="signatures site-title">
         <a href="/" class="brand">Ding Zhiqiang</a>
         <nav class="site-nav" aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/software/">Software</a><a href="/contact/">Contact</a></nav>
-        <button type="button" class="theme" id="theme" hidden aria-label="Dark mode" aria-pressed="false"><span aria-hidden="true" id="theme-label">Dark</span></button>
       </div>
     </header>
 
@@ -36,8 +39,7 @@
           <div class="actions"><a class="cta primary" href="#software">View software</a><a class="cta" href="#writing">Read technical notes</a></div>
         </div>
         <figure class="figure">
-          <div class="view" id="view">
-            <img id="wireframe-fallback" src="/images/pcb-wireframe.svg" alt="Line drawing of a multilayer printed circuit board" width="420" height="270">
+          <div class="view" id="view"><img id="wireframe-fallback" src="/images/pcb-wireframe.svg?v=20261128-shared" alt="Line drawing of a multilayer printed circuit board" width="420" height="270">
             <canvas id="cv" aria-label="Interactive engineering wireframe" hidden>Engineering wireframe</canvas></div>
           <figcaption><b id="scene-name">Geometry</b> · <span id="scene-sub">PCB stackup</span></figcaption>
           <div class="scene-controls" id="scene-controls" hidden>
@@ -79,7 +81,7 @@
       </section>
     </main>
 
-    <footer class="site-footer"><span>&copy; 2026 Ding Zhiqiang</span><span><a href="/index.xml">RSS</a></span></footer>
+    <div class="site-footer"><span>&copy; 2026 Ding Zhiqiang</span><span><a href="/index.xml">RSS</a></span></div>
   </div>
 </body>
 </html>
