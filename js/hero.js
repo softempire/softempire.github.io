@@ -294,6 +294,10 @@
 
   /* ---------- rendering ---------- */
   function tok(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var palette;
+  function readPalette() {
+    palette = { ink: tok('--fg'), pen: tok('--accent'), faint: tok('--faint') };
+  }
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = view.clientWidth; H = view.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); frame(performance.now());
@@ -359,16 +363,22 @@
 
   function frame(now, animated) {
     if (!W) return;
-    var col = { ink: tok('--fg'), pen: tok('--accent'), faint: tok('--faint') };
     var t = motion && motion.matches ? 0 : now / 1000;
     if (animated && now >= nextScene) {
       switchTo((cur + 1) % builders.length, now);
       nextScene = now + DUR;
     }
     ctx.clearRect(0, 0, W, H);
-    var p = animated ? Math.min(1, (now - switchedAt) / FADE) : 1;
-    if (prev >= 0 && p < 1) { var o = scene(prev, t); drawScene(o, 1 - p, col, Math.min(W, H) / (2.3 * o.ext)); }
-    var s = scene(cur, t); drawScene(s, prev >= 0 ? p : 1, col, Math.min(W, H) / (2.3 * s.ext));
+    var p = animated ? Math.max(0, Math.min(1, (now - switchedAt) / FADE)) : 1;
+    var eased = p * p * (3 - 2 * p);
+    var fit = Math.min(W, H) / 2.3;
+    if (prev >= 0 && p < 1) {
+      var outgoing = scene(prev, t);
+      drawScene(outgoing, 1 - eased, palette, fit * (1 - eased * 0.035) / outgoing.ext);
+    }
+    var current = scene(cur, t);
+    var scale = prev < 0 ? 1 : 0.965 + eased * 0.035;
+    drawScene(current, prev < 0 ? 1 : eased, palette, fit * scale / current.ext);
   }
 
   var start = performance.now();
@@ -377,8 +387,9 @@
   addEventListener('resize', size);
   var colorScheme = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)');
   function repaint() { frame(performance.now(), false); }
-  if (colorScheme && colorScheme.addEventListener) colorScheme.addEventListener('change', repaint);
-  else if (colorScheme && colorScheme.addListener) colorScheme.addListener(repaint);
+  function updatePalette() { readPalette(); repaint(); }
+  if (colorScheme && colorScheme.addEventListener) colorScheme.addEventListener('change', updatePalette);
+  else if (colorScheme && colorScheme.addListener) colorScheme.addListener(updatePalette);
 
   if ('PointerEvent' in window && view.setPointerCapture) {
     view.classList.add('interactive');
@@ -398,6 +409,7 @@
     });
   }
 
+  readPalette();
   size();
   cv.hidden = false;
   fallback.hidden = true;
